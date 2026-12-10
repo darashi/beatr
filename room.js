@@ -9,7 +9,7 @@ const hexKey = /^[0-9a-f]{64}$/;
 export function joinRoom({ relay, room, fieldCount, validValue, apply, report, reportPresence }) {
   const secret = generateSecretKey();
   const author = getPublicKey(secret);
-  const topic = `beatr-v2:${room}`;
+  const topic = `beatr-v1:${room}`;
   const state = new Map();
   const peers = new Map();
   let heartbeat;
