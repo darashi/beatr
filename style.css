@@ -149,7 +149,7 @@ th.current {
   color: var(--accent);
 }
 
-#presence,
+.relay-status,
 #keyboard-help {
   color: #bcbab2;
   font-size: 0.875rem;
@@ -159,7 +159,11 @@ th.current {
   margin: 0.75rem 0 0;
 }
 
-#presence {
+.relay-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin-top: 0.75rem;
   font-variant-numeric: tabular-nums;
 }
 

@@ -6,7 +6,16 @@ const heartbeatInterval = 10_000;
 const presenceTimeout = 45_000;
 const hexKey = /^[0-9a-f]{64}$/;
 
-export function joinRoom({ relay, room, fieldCount, validValue, apply, report, reportPresence }) {
+export function joinRoom({
+  relay,
+  room,
+  fieldCount,
+  validValue,
+  apply,
+  report,
+  reportPresence,
+  reportTraffic,
+}) {
   const secret = generateSecretKey();
   const author = getPublicKey(secret);
   const topic = `beatr-v1:${room}`;
@@ -16,6 +25,8 @@ export function joinRoom({ relay, room, fieldCount, validValue, apply, report, r
   let visibleCount;
   let clock = 0;
   let sequence = 0;
+  let sent = 0;
+  let received = 0;
   let socket;
   let ready = false;
   let closed = false;
@@ -35,6 +46,7 @@ export function joinRoom({ relay, room, fieldCount, validValue, apply, report, r
       secret,
     );
     socket.send(JSON.stringify(["EVENT", event]));
+    reportTraffic(++sent, received);
   }
 
   function updatePresence() {
@@ -111,6 +123,7 @@ export function joinRoom({ relay, room, fieldCount, validValue, apply, report, r
       return;
     }
     const payload = JSON.parse(event.content);
+    reportTraffic(sent, ++received);
     if (payload?.hello === true || payload?.presence === true) {
       peers.set(event.pubkey, Date.now());
       updatePresence();

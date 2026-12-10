@@ -6,6 +6,7 @@ const stepCount = stepKeys.length;
 const tracks = ["Kick", "Snare", "Closed Hat", "Open Hat"].map((name) => ({ name, muted: false }));
 const transportField = tracks.length * stepCount;
 const firstMuteField = transportField + 1;
+const relay = "wss://nos.lol";
 
 const table = document.querySelector("table");
 const play = document.querySelector("#play");
@@ -14,6 +15,9 @@ const clear = document.querySelector("#clear");
 const tempo = document.querySelector("#tempo");
 const status = document.querySelector("#status");
 const presence = document.querySelector("#presence");
+const eventsSent = document.querySelector("#events-sent");
+const eventsReceived = document.querySelector("#events-received");
+document.querySelector("#relay-url").textContent = relay;
 const header = table.tHead.insertRow();
 header.append(document.createElement("td"));
 
@@ -514,7 +518,7 @@ draw();
 
 try {
   session = joinRoom({
-    relay: "wss://nos.lol",
+    relay,
     room: "main",
     fieldCount: firstMuteField + tracks.length,
     validValue: (field, value) =>
@@ -522,6 +526,10 @@ try {
     apply,
     reportPresence(count) {
       presence.textContent = `Online: ${count ?? "—"}`;
+    },
+    reportTraffic(sent, received) {
+      eventsSent.textContent = sent;
+      eventsReceived.textContent = received;
     },
     report(message, ended) {
       if (ended) session = undefined;

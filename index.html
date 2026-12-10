@@ -22,7 +22,6 @@
           <input id="tempo" type="number" min="40" max="240" value="120" />
           <span>BPM</span>
           <button id="clear" type="button">Clear</button>
-          <span id="presence" title="Tabs connected to this session">Online: —</span>
         </div>
       </header>
       <div class="pattern-scroll">
@@ -34,6 +33,12 @@
       <p id="keyboard-help">
         Z X C V select track · 1–8 / Q–I toggle steps · M mutes track · Shift+Space plays or stops
       </p>
+      <div class="relay-status">
+        <span>Relay: <span id="relay-url"></span></span>
+        <span id="presence" title="Tabs connected to this session">Online: —</span>
+        <span>Sent: <span id="events-sent">0</span></span>
+        <span>Received: <span id="events-received">0</span></span>
+      </div>
       <p id="status" role="status" hidden></p>
     </main>
   </body>
